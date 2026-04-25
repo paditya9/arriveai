@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArriveAI — From Freshmen to Financially Fluent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="finpath.css">
+</head>
+<body>
+
+<!-- ===================== ONBOARDING OVERLAY ===================== -->
+<div id="onboarding" class="onboarding-overlay">
+  <div class="onboarding-card">
+    <div class="onboarding-logo">✈️ ArriveAI</div>
+    <div class="onboarding-motto">From Freshmen to Financially Fluent</div>
+    <div class="onboarding-progress">
+      <div class="ob-progress-track">
+        <div class="ob-progress-fill" id="ob-progress-fill"></div>
+      </div>
+      <div class="ob-step-labels">
+        <span class="ob-step-label active" id="ob-dot-1">1</span>
+        <span class="ob-step-label" id="ob-dot-2">2</span>
+        <span class="ob-step-label" id="ob-dot-3">3</span>
+        <span class="ob-step-label" id="ob-dot-4">4</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Name -->
+    <div class="ob-panel active" id="ob-1">
+      <div class="ob-icon">👋</div>
+      <h2 class="ob-title">Welcome to ArriveAI</h2>
+      <p class="ob-sub">From Freshmen to Financially Fluent — the credit roadmap built for international students at UMD.</p>
+      <div class="ob-field">
+        <label>What should we call you?</label>
+        <input type="text" id="ob-name" placeholder="Your first name" autocomplete="off" />
+      </div>
+      <button class="ob-btn" onclick="obNext(1)">Let's Go →</button>
+      <button class="ob-skip-btn" onclick="obSkip()">Skip setup →</button>
+    </div>
+
+    <!-- Step 2: Visa -->
+    <div class="ob-panel" id="ob-2">
+      <div class="ob-icon">🛂</div>
+      <h2 class="ob-title">What's your visa status?</h2>
+      <p class="ob-sub">This determines which cards you can actually apply for right now.</p>
+      <div class="ob-choices">
+        <div class="ob-choice selected" data-group="visa" data-val="f1" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">🎓</span>
+          <span class="ob-choice-label">F-1 Student Visa</span>
+        </div>
+        <div class="ob-choice" data-group="visa" data-val="j1" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">🔬</span>
+          <span class="ob-choice-label">J-1 Exchange Visitor</span>
+        </div>
+        <div class="ob-choice" data-group="visa" data-val="opt" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">💼</span>
+          <span class="ob-choice-label">OPT / CPT</span>
+        </div>
+        <div class="ob-choice" data-group="visa" data-val="h1b" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">🏢</span>
+          <span class="ob-choice-label">H-1B Work Visa</span>
+        </div>
+      </div>
+      <div class="ob-nav-row">
+        <button class="ob-back-btn" onclick="obBack(2)">← Back</button>
+        <button class="ob-btn ob-btn-sm" onclick="obNext(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: SSN/ITIN -->
+    <div class="ob-panel" id="ob-3">
+      <div class="ob-icon">🔑</div>
+      <h2 class="ob-title">Do you have a SSN or ITIN?</h2>
+      <p class="ob-sub">This is the single biggest factor in which cards you can access today.</p>
+      <div class="ob-choices">
+        <div class="ob-choice selected" data-group="ssn" data-val="none" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">❌</span>
+          <span class="ob-choice-label">No SSN or ITIN yet</span>
+        </div>
+        <div class="ob-choice" data-group="ssn" data-val="itin" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">📋</span>
+          <span class="ob-choice-label">I have an ITIN</span>
+        </div>
+        <div class="ob-choice" data-group="ssn" data-val="ssn" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">✅</span>
+          <span class="ob-choice-label">Yes, I have a SSN</span>
+        </div>
+      </div>
+      <div class="ob-nav-row">
+        <button class="ob-back-btn" onclick="obBack(3)">← Back</button>
+        <button class="ob-btn ob-btn-sm" onclick="obNext(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Time in US -->
+    <div class="ob-panel" id="ob-4">
+      <div class="ob-icon">📅</div>
+      <h2 class="ob-title">How long have you been in the US?</h2>
+      <p class="ob-sub">Your phase unlocks as you build history. We'll show exactly where you are.</p>
+      <div class="ob-choices">
+        <div class="ob-choice selected" data-group="time" data-val="new" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">🛬</span>
+          <span class="ob-choice-label">Just arrived (0–3 months)</span>
+        </div>
+        <div class="ob-choice" data-group="time" data-val="mid" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">📈</span>
+          <span class="ob-choice-label">3–18 months</span>
+        </div>
+        <div class="ob-choice" data-group="time" data-val="established" onclick="selectChoice(this)">
+          <span class="ob-choice-icon">🏆</span>
+          <span class="ob-choice-label">18+ months</span>
+        </div>
+      </div>
+      <div class="ob-nav-row">
+        <button class="ob-back-btn" onclick="obBack(4)">← Back</button>
+        <button class="ob-btn ob-btn-sm" onclick="obFinish()">Enter ArriveAI →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="main-app" style="display:none">
+
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">💳</div>
+      <span class="logo-brand">ArriveAI</span>
+    </div>
+    <div class="nav-center">
+      <div class="phase-pill" id="nav-phase-pill">Phase 1 — Survive</div>
+    </div>
+    <div class="nav-right">
+      <button class="wallet-btn" onclick="switchTab('wallet', document.querySelector('[data-tab=wallet]'))">
+        👛 My Wallet <span class="wallet-count" id="wallet-count">0</span>
+      </button>
+      <div class="user-chip" id="user-chip">You</div>
+    </div>
+  </nav>
+
+  <!-- Phase Banner -->
+  <div class="phase-banner" id="phase-banner">
+    <div class="phase-banner-inner">
+      <div class="phase-phases">
+        <div class="phase-node active" id="phase-node-1">
+          <div class="phase-circle">1</div>
+          <div class="phase-label">Survive<br><span>0–3 mo</span></div>
+        </div>
+        <div class="phase-line" id="phase-line-1"></div>
+        <div class="phase-node" id="phase-node-2">
+          <div class="phase-circle">2</div>
+          <div class="phase-label">Build<br><span>3–18 mo</span></div>
+        </div>
+        <div class="phase-line" id="phase-line-2"></div>
+        <div class="phase-node" id="phase-node-3">
+          <div class="phase-circle">3</div>
+          <div class="phase-label">Optimize<br><span>Year 2+</span></div>
+        </div>
+      </div>
+      <div class="phase-desc" id="phase-desc">
+        <strong id="phase-title-text">Phase 1: Survive</strong>
+        <span id="phase-body-text">No SSN? No problem. Get your first card today and start building history.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="chat" onclick="switchTab('chat', this)">🤖 AI Advisor</button>
+    <button class="tab-btn" data-tab="roadmap" onclick="switchTab('roadmap', this)">🗺️ Roadmap</button>
+    <button class="tab-btn" data-tab="cards" onclick="switchTab('cards', this)">💳 Card Discovery</button>
+    <button class="tab-btn" data-tab="wallet" onclick="switchTab('wallet', this)">👛 My Wallet</button>
+    <button class="tab-btn" data-tab="campus" onclick="switchTab('campus', this)">🏫 UMD Resources</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== AI ADVISOR TAB ===== -->
+    <div id="tab-chat" class="tab-panel active">
+      <div class="chat-wrap">
+        <div class="chat-header">
+          <div class="ai-avatar">🤖</div>
+          <div class="ai-info">
+            <div class="ai-name">ArriveAI Advisor</div>
+            <div class="ai-status"><span class="dot"></span> Online · Phase-aware · Asks before advising</div>
+          </div>
+          <div class="phase-chip" id="chat-phase-chip">Phase 1</div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="suggestions" id="chat-suggestions"></div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput"
+            placeholder="Ask anything — 'Is Amex Gold worth it for me?' or 'What's my next card?'"
+            onkeydown="if(event.key==='Enter') sendMsg()" />
+          <button class="send-btn" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ROADMAP TAB ===== -->
+    <div id="tab-roadmap" class="tab-panel">
+      <div class="roadmap-header">
+        <h2>Your Credit Building Roadmap</h2>
+        <p>Three phases built around how international students actually build credit. You are here.</p>
+      </div>
+      <div id="roadmap-content"></div>
+    </div>
+
+    <!-- ===== CARD DISCOVERY TAB ===== -->
+    <div id="tab-cards" class="tab-panel">
+      <div class="cards-header">
+        <h2>Card Discovery</h2>
+        <p>Every card rated for your current phase. Click any card to see the full breakdown + who in your network has it.</p>
+      </div>
+      <div class="card-filters">
+        <button class="filter-btn active" data-filter="all" onclick="filterCards('all', this)">All Cards</button>
+        <button class="filter-btn" data-filter="phase" onclick="filterCards('phase', this)">My Phase</button>
+        <button class="filter-btn" data-filter="no-fee" onclick="filterCards('no-fee', this)">No Annual Fee</button>
+        <button class="filter-btn" data-filter="student" onclick="filterCards('student', this)">Student-Friendly</button>
+        <button class="filter-btn" data-filter="travel" onclick="filterCards('travel', this)">Travel</button>
+        <button class="filter-btn" data-filter="dining" onclick="filterCards('dining', this)">Dining</button>
+      </div>
+      <div class="card-discovery-grid" id="card-discovery-grid"></div>
+    </div>
+
+    <!-- ===== MY WALLET TAB ===== -->
+    <div id="tab-wallet" class="tab-panel">
+      <div class="wallet-header">
+        <div>
+          <h2>My Wallet</h2>
+          <p>Cards you own. Share referral links and earn bonus points when friends apply.</p>
+        </div>
+        <button class="add-card-btn" onclick="switchTab('cards', document.querySelector('[data-tab=cards]'))">+ Add a Card</button>
+      </div>
+
+      <div class="wallet-stats" id="wallet-stats"></div>
+
+      <div class="section-label" style="margin-top:24px">MY CARDS</div>
+      <div id="wallet-cards-list" class="wallet-cards-list"></div>
+
+      <div class="section-label" style="margin-top:32px">REFERRAL ACTIVITY</div>
+      <div id="referral-activity" class="referral-activity"></div>
+    </div>
+
+    <!-- ===== CAMPUS RESOURCES TAB ===== -->
+    <div id="tab-campus" class="tab-panel">
+      <div class="campus-header">
+        <div class="campus-badge">📍 University of Maryland — College Park</div>
+        <h2>UMD International Student Resources</h2>
+        <p>Every resource you need — from ITIN help to emergency funding. Real links, updated for 2024.</p>
+      </div>
+
+      <div class="tip-banner">
+        <span class="tip-icon">💡</span>
+        <div>
+          <strong>The $17M insight:</strong> UMD international students collectively spend over $17M annually on cards with no rewards optimization. ArriveAI exists to change that — from freshmen to financially fluent, starting day one.
+        </div>
+      </div>
+
+      <div class="resources-grid" id="campus-resources-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== CARD DETAIL MODAL ===================== -->
+<div class="modal-overlay" id="card-modal" onclick="closeModal('card-modal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('card-modal')">✕</button>
+    <div id="card-modal-content"></div>
+  </div>
+</div>
+
+<!-- ===================== REFERRAL MODAL ===================== -->
+<div class="modal-overlay" id="referral-modal" onclick="closeModal('referral-modal')">
+  <div class="modal-box modal-sm" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('referral-modal')">✕</button>
+    <div id="referral-modal-content"></div>
+  </div>
+</div>
+
+<script src="finpath-data.js"></script>
+<script src="finpath-app.js"></script>
+</body>
+</html>
